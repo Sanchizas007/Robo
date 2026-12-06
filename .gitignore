@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.blend1
+/tools/blender/tiles/
+/tools/blender/tiles.json
+/tools/blender/motion.json
+/tools/blender/qa_*.png
+/tools/blender/robot-animations.blend
+/tools/game/qa_*.png
+/tools/game/qa-*.png

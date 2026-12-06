@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Пиксельный робот</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; padding: clamp(16px, 5vw, 28px); display: grid; place-items: center; background: #111927; color: #f4f4e8; font: 16px system-ui, sans-serif; }
+  main { width: min(100%, 480px); }
+  h1 { margin: 0 0 16px; font-size: clamp(26px, 6vw, 38px); letter-spacing: -0.035em; }
+  figure { margin: 0; display: grid; place-items: center; min-height: min(44vh, 350px); border: 1px solid #35455d; border-radius: 16px; background-color: #202d40; background-image: conic-gradient(#263448 25%, #202d40 0 50%, #263448 0 75%, #202d40 0); background-size: 32px 32px; }
+  img { display: block; width: min(100%, 300px); height: auto; image-rendering: pixelated; }
+  nav { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  a { min-height: 44px; padding: 11px 15px; border: 1px solid #516881; border-radius: 9px; color: #f4f4e8; text-decoration: none; font-weight: 650; }
+  a:first-child { background: #8fe6e4; border-color: #8fe6e4; color: #12272d; }
+  a:hover { filter: brightness(1.12); }
+  a:focus-visible { outline: 2px solid #ffaf6a; outline-offset: 3px; }
+  p { margin: 0; color: #bec9d4; font-size: 0.875rem; line-height: 1.5; }
+</style>
+<main>
+  <h1>Пиксельный робот</h1>
+  <figure><img src="robot-100x128.png" width="100" height="128" alt="Гуманоидный робот в профиль с вытянутым силуэтом, антенной и бирюзовым визором"></figure>
+  <nav aria-label="Файлы робота">
+    <a href="robot-100x128.png" download>Игровой PNG · 100 × 128</a>
+    <a href="robot-concept-layers.ora" download>Исходник со слоями</a>
+    <a href="robot-concept.png" download>Оригинал концепта</a>
+    <a href="animations/">Анимации Blender</a>
+    <a href="level/">Игровой уровень</a>
+  </nav>
+  <p>В исходнике есть скрытый слой с отметками суставов.</p>
+</main>
+</html>

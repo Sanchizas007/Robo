@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a21">
+<title>Литейный цех</title>
+<link rel="stylesheet" href="style.css">
+<script src="level.js" defer></script>
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>Литейный цех</h1>
+    </div>
+    <button id="restart" class="restart" type="button" aria-label="Начать уровень заново">↻ <span>Заново</span></button>
+  </header>
+  <section class="cabinet" aria-label="Игровой экран">
+    <div class="hud">
+      <div class="energy" aria-label="Энергия 3 из 3" id="energy"><i></i><i></i><i></i></div>
+      <div class="floor-state"><div class="floor-lights" aria-hidden="true"><i class="active"></i><i></i><i></i></div><span id="floor">Этаж 1 · Литейная</span></div>
+      <div class="modules"><span class="module-icon" aria-hidden="true"></span><span id="modules" aria-label="Собрано 0 из 3 модулей">0 / 3</span></div>
+    </div>
+    <div class="screen">
+      <canvas id="game" width="480" height="270" aria-label="Литейный цех. Используй стрелки или кнопки управления."></canvas>
+      <div id="complete" class="complete" hidden>
+        <div class="complete-box">
+          <h2>Шлюз открыт</h2>
+          <p>Все три энергомодуля собраны.</p>
+          <button id="replay" type="button">Сыграть снова</button>
+        </div>
+      </div>
+    </div>
+    <div class="objective" id="objective" role="status">Собери 3 энергомодуля и доберись до шлюза.</div>
+  </section>
+  <div class="touch-controls" aria-label="Сенсорное управление">
+    <div class="touch-group">
+      <button type="button" data-control="left" aria-label="Влево">◀&#xfe0e;</button>
+      <button type="button" data-control="right" aria-label="Вправо">▶&#xfe0e;</button>
+      <button type="button" data-control="down" aria-label="Присесть">▼</button>
+    </div>
+    <div class="touch-group">
+      <button type="button" data-control="shoot" aria-label="Выстрел">Импульс</button>
+      <button type="button" data-control="jump" aria-label="Прыжок">Прыжок</button>
+    </div>
+  </div>
+  <footer>
+    <div class="keys"><span><kbd>A</kbd> <kbd>D</kbd> ходьба</span><span><kbd>S</kbd> присед</span><span><kbd>Пробел</kbd> прыжок</span><span><kbd>J</kbd> импульс</span></div>
+    <a class="offline" href="industrial-level.zip" download>Скачать для игры офлайн</a>
+    <small>© 2026 Sanchizas007</small>
+  </footer>
+</main>
+</body>
+</html>
