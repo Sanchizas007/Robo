@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#151628">
+<meta name="color-scheme" content="dark">
+<title>Robo</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="foundry.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="weapons.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="paint.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="shell">
+  <section id="menu" class="menu" data-i18n-label="mainMenu">
+    <div class="menu-scene" aria-hidden="true"></div>
+    <div class="menu-stand" aria-hidden="true">
+      <img class="menu-hero" src="assets/hero.png" width="100" height="128" alt="">
+    </div>
+    <div class="menu-embers" aria-hidden="true">
+      <i style="--x:56%;--y:74%;--delay:-2s"></i>
+      <i style="--x:63%;--y:68%;--delay:-5s"></i>
+      <i style="--x:78%;--y:74%;--delay:-3s"></i>
+      <i style="--x:84%;--y:58%;--delay:-1s"></i>
+      <i style="--x:91%;--y:69%;--delay:-6s"></i>
+    </div>
+    <div class="menu-copy">
+      <h1><img src="assets/wordmark.png" width="51" height="19" alt="ROBO"></h1>
+      <p data-i18n="subtitle"></p>
+      <div class="menu-actions">
+        <button id="start" class="primary" type="button"></button>
+        <button id="levels" class="secondary" type="button" data-i18n="chooseLevel"></button>
+      </div>
+      <div class="menu-wallet"><span class="detail-mark" aria-hidden="true"></span><span data-i18n="parts"></span> <b id="menu-details">0</b></div>
+      <small>© 2026 Sanchizas007</small>
+    </div>
+    <div class="language-picker" role="group" data-i18n-label="language">
+      <button type="button" data-language="ru" lang="ru">Русский</button>
+      <button type="button" data-language="en" lang="en">English</button>
+    </div>
+  </section>
+  <section id="play" data-i18n-label="playScreen" hidden>
+    <canvas id="screen" width="480" height="270" data-i18n-label="gameCanvas"></canvas>
+    <div class="hud">
+      <div class="player-info">
+        <div id="health" class="health"><i></i><i></i><i></i></div>
+        <div class="charge" aria-hidden="true"><span id="charge"></span></div>
+        <div class="play-wallet" data-i18n-label="wallet"><span class="detail-mark" aria-hidden="true"></span><span><span data-i18n="parts"></span> <b id="play-details">0</b></span></div>
+        <div id="ammo" class="ammo" hidden></div>
+      </div>
+      <div class="location"><span id="location"></span><span class="floor-label" id="floor"></span><span id="chips" class="chips" data-i18n-label="powerModules"></span></div>
+      <button id="pause" type="button" class="square" data-i18n-label="pause"><i></i><i></i></button>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <div class="touch" data-i18n-label="touchControls">
+      <div class="touch-side touch-movement" role="group" data-i18n-label="movement">
+        <button type="button" data-control="left" data-i18n-label="left"><b class="arrow left"></b></button>
+        <button type="button" data-control="right" data-i18n-label="right"><b class="arrow right"></b></button>
+      </div>
+      <div class="touch-side touch-actions" role="group" data-i18n-label="actions">
+        <button type="button" data-control="down" class="crouch-key" data-i18n-label="crouchAction"><b class="arrow down"></b><small data-i18n="crouch"></small></button>
+        <button id="shoot" type="button" data-control="shoot" class="shoot-key" data-i18n-label="shootAction" hidden><b class="reticle" aria-hidden="true"></b><small data-i18n="shoot"></small></button>
+        <button type="button" data-control="dash" class="dash-key" data-i18n-label="dash"><span>»</span><small data-i18n="dash"></small></button>
+        <button type="button" data-control="jump" class="jump-key" data-i18n-label="jump"><b class="arrow up"></b><small data-i18n="jump"></small></button>
+      </div>
+    </div>
+    <div class="keys"><span data-i18n="keyboard"></span><span id="shoot-key" data-i18n="keyboardShoot" hidden></span></div>
+  </section>
+  <section id="workshop" class="overlay workshop" hidden role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="shop-panel">
+      <header class="shop-header">
+        <div><h2 id="shop-title" data-i18n="workshop"></h2><p id="shop-level"></p></div>
+        <p class="shop-wallet"><span class="detail-mark" aria-hidden="true"></span><span data-i18n="parts"></span> <strong id="shop-details">0</strong></p>
+      </header>
+      <div class="shop-body">
+        <div id="shop-list" class="shop-list" role="group" data-i18n-label="weapons"></div>
+        <section class="shop-selection" aria-labelledby="shop-weapon-name">
+          <div class="shop-preview"><img id="shop-weapon-image" width="64" height="32" alt=""></div>
+          <h3 id="shop-weapon-name"></h3>
+          <div id="shop-weapon-stats" class="shop-stats"></div>
+          <div id="shop-prices" class="shop-prices"></div>
+          <div class="shop-quantity">
+            <span data-i18n="buyRounds"></span>
+            <div class="shop-stepper">
+              <button id="shop-less" class="secondary" type="button" data-i18n-label="fewerRounds">−</button>
+              <output id="shop-rounds">0</output>
+              <button id="shop-more" class="secondary" type="button" data-i18n-label="moreRounds">+</button>
+            </div>
+          </div>
+          <p id="shop-status" class="shop-status" role="status"></p>
+        </section>
+      </div>
+      <footer class="shop-footer">
+        <button id="shop-back" class="secondary" type="button" data-i18n="back"></button>
+        <button id="shop-skip" class="secondary" type="button"></button>
+        <button id="shop-buy" class="primary" type="button"></button>
+      </footer>
+    </div>
+  </section>
+  <section id="overlay" class="overlay" hidden aria-labelledby="panel-title">
+    <div class="panel">
+      <h2 id="panel-title"></h2>
+      <p id="panel-detail"></p>
+      <div id="pause-language" class="language-picker" role="group" data-i18n-label="language" hidden>
+        <button type="button" data-language="ru" lang="ru">Русский</button>
+        <button type="button" data-language="en" lang="en">English</button>
+      </div>
+      <div id="panel-actions"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
